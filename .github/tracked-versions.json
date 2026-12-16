@@ -62,7 +62,7 @@
     },
     "ipmi_exporter": {
       "repo": "prometheus-community/ipmi_exporter",
-      "version": "v1.10.1",
+      "version": "v1.11.1",
       "asset": "ipmi_exporter-{vnum}.linux-amd64.tar.gz",
       "extract": "ipmi_exporter-{vnum}.linux-amd64/ipmi_exporter",
       "port": 9290,
