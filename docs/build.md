@@ -14,7 +14,8 @@ no source compilation here.
      the `{version}`/`{vnum}` templates) into `/usr/bin`,
    - seeds the example configs (`blackbox.yml`, `snmp.yml`) from inside their
      tarballs into `configs-seed/`,
-   - `apt-get install`s the `freeipmi` package and bundles it self-contained via
+   - `apt-get install`s the `freeipmi-tools` package (`freeipmi.package`) and
+     bundles it self-contained via
      `.github/scripts/bundle-apt-tool.sh`,
    - copies the static systemd units from `sysext/` and bundles the PREINIT
      script,
@@ -66,7 +67,7 @@ a hardware test approves it for its own train only:
   "exporters": {
     "node_exporter": {
       "repo": "prometheus/node_exporter",
-      "version": "v1.11.1",                    // the release tag (bumped daily)
+      "version": "v1.13.1",                    // the release tag (bumped daily)
       "asset": "node_exporter-{vnum}.linux-amd64.tar.gz",
       "extract": "node_exporter-{vnum}.linux-amd64/node_exporter",
       "port": 9100
@@ -83,8 +84,8 @@ a hardware test approves it for its own train only:
 }
 ```
 
-Template tokens: `{version}` = the tag (e.g. `v1.11.1`), `{vnum}` = without the
-leading `v` (e.g. `1.11.1`). If `extract` is omitted the downloaded asset *is*
+Template tokens: `{version}` = the tag (e.g. `v1.13.1`), `{vnum}` = without the
+leading `v` (e.g. `1.13.1`). If `extract` is omitted the downloaded asset *is*
 the binary. `config` (optional) seeds an example config from inside the tarball.
 
 `trains` lists every TrueNAS train a release supports. `key` is the train key
@@ -119,6 +120,8 @@ asset/extract templates handle the rest), pushes, and dispatches `build.yml`.
 That publishes a pre-release and opens one hardware-test issue per train;
 closing each as completed after testing approves it for that train.
 
-Pushing to `main` needs a `CHECK_BUILDS` repository secret (a PAT that can
-bypass the branch ruleset); the default `GITHUB_TOKEN` is used for read-only
-API calls.
+The push to `main` and the build dispatch use a short-lived token the workflow
+mints from the `sysext-ci-automation-app` GitHub App (secrets `CI_APP_ID` and
+`CI_APP_PRIVATE_KEY`). The app is on the branch ruleset's bypass list, so its
+token can push; the default `GITHUB_TOKEN` cannot, and is used only for the
+read-only upstream release queries.

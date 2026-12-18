@@ -44,7 +44,7 @@ the daily auto-bump correct.
 
 `ipmi_exporter` shells out to FreeIPMI tools (`ipmimonitoring`, `ipmi-sensors`,
 `bmc-info`, …) which TrueNAS doesn't ship. The build installs Debian's
-`freeipmi` package in a `debian:<suite>-slim` container and bundles it with the
+`freeipmi-tools` package in a `debian:<suite>-slim` container and bundles it with the
 same private-lib + `rpath` mechanism used by the `cli-tools` repo
 (`.github/scripts/bundle-apt-tool.sh`):
 

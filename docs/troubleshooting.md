@@ -26,8 +26,8 @@ curl -fsSL https://raw.githubusercontent.com/truenas-community-sysexts/prometheu
 
 ## An exporter isn't running
 
-1. Is it enabled? `sudo ./install.sh --list`. Enable with
-   `sudo ./install.sh --enable=<name>`.
+1. Is it enabled? Run the `get.sh` one-liner above with `--list` in place of
+   `--check`. Enable it the same way with `--enable=<name>`.
 2. Check the service: `systemctl status <name>.service` and
    `journalctl -u <name>.service -b`.
 3. Is the sysext merged? `systemd-sysext list` should show
@@ -37,8 +37,8 @@ curl -fsSL https://raw.githubusercontent.com/truenas-community-sysexts/prometheu
 
 The PREINIT script re-merges the sysext and restarts enabled exporters.
 
-1. `sudo ./install.sh --check` - look at "PREINIT registered" and "PREINIT
-   completed this boot".
+1. Run the `--check` probe above and look at "PREINIT registered" and
+   "PREINIT completed this boot".
 2. `journalctl -b -t prometheus-exporters-preinit` for the boot log.
 3. Confirm the persistent dir exists: `ls /mnt/*/.config/prometheus-exporters/`.
 4. Re-run `install.sh` if the registration is missing.
@@ -72,7 +72,7 @@ Create `/mnt/<pool>/.config/prometheus-exporters/env/<name>.env` with
 3. Test FreeIPMI directly: `sudo ipmimonitoring`. If that fails, the exporter
    can't collect either - it's an IPMI/host issue, not the exporter.
 4. For a remote BMC, you need a config file (see
-   [exporters.md](exporters.md#ipmi_exporter--port-9290)).
+   [exporters.md](exporters.md#ipmi_exporter---port-9290)).
 
 ## smartctl_exporter shows no disks
 
