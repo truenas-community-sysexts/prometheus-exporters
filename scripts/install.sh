@@ -63,7 +63,9 @@ do_check() {
     echo ""
 
     # 1. Sysext merged
-    if systemd-sysext list 2>/dev/null | awk '{print $1}' | grep -qx prometheus-exporters; then
+    # awk reads all of its input: an early-exiting grep -q would SIGPIPE
+    # systemd-sysext, and pipefail would turn a match into a failure.
+    if systemd-sysext list 2>/dev/null | awk '$1 == "prometheus-exporters" {f = 1} END {exit !f}'; then
         record_pass "Sysext merged into /usr"
     else
         record_warn "Sysext not currently merged" "the PREINIT script merges it on boot; reboot or re-run install.sh"
@@ -150,9 +152,9 @@ do_check() {
         plog=$(journalctl -b -t prometheus-exporters-preinit --no-pager -o cat 2>/dev/null || true)
         if [ -z "$plog" ]; then
             record_warn "No preinit entries this boot" "reboot after install, or re-run install.sh"
-        elif printf '%s' "$plog" | grep -q '^ERROR:'; then
+        elif grep -q '^ERROR:' <<< "$plog"; then
             record_warn "PREINIT logged an error this boot" "see: journalctl -b -t prometheus-exporters-preinit"
-        elif printf '%s' "$plog" | tail -1 | grep -q 'Done'; then
+        elif grep -q 'Done' <<< "$(tail -1 <<< "$plog")"; then
             record_pass "PREINIT completed this boot"
         else
             record_warn "PREINIT ran but did not log the Done sentinel" "see: journalctl -b -t prometheus-exporters-preinit"
@@ -605,7 +607,7 @@ echo "Removing old sysext symlink..."
 if_real rm -f /run/extensions/prometheus-exporters.raw
 if [ "$DRY_RUN" != "1" ]; then
     UNMERGE_ERR=$(systemd-sysext unmerge 2>&1) || {
-        if printf '%s' "$UNMERGE_ERR" | grep -qi "no extensions"; then true
+        if grep -qi "no extensions" <<< "$UNMERGE_ERR"; then true
         else echo "ERROR: systemd-sysext unmerge failed: ${UNMERGE_ERR}" >&2; exit 1; fi
     }
 else

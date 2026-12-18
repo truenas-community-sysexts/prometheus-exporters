@@ -13,21 +13,21 @@
     },
     {
       "key": "27",
-      "name": "TrueNAS 27 RC",
-      "channel": "preview"
+      "name": "TrueNAS 27",
+      "channel": "stable"
     }
   ],
   "exporters": {
     "node_exporter": {
       "repo": "prometheus/node_exporter",
-      "version": "v1.12.1",
+      "version": "v1.13.1",
       "asset": "node_exporter-{vnum}.linux-amd64.tar.gz",
       "extract": "node_exporter-{vnum}.linux-amd64/node_exporter",
       "port": 9100
     },
     "smartctl_exporter": {
       "repo": "prometheus-community/smartctl_exporter",
-      "version": "v0.14.0",
+      "version": "v0.15.0",
       "asset": "smartctl_exporter-{vnum}.linux-amd64.tar.gz",
       "extract": "smartctl_exporter-{vnum}.linux-amd64/smartctl_exporter",
       "port": 9633
@@ -40,7 +40,7 @@
     },
     "blackbox_exporter": {
       "repo": "prometheus/blackbox_exporter",
-      "version": "v0.28.0",
+      "version": "v0.30.0",
       "asset": "blackbox_exporter-{vnum}.linux-amd64.tar.gz",
       "extract": "blackbox_exporter-{vnum}.linux-amd64/blackbox_exporter",
       "port": 9115,
@@ -51,7 +51,7 @@
     },
     "snmp_exporter": {
       "repo": "prometheus/snmp_exporter",
-      "version": "v0.30.1",
+      "version": "v0.31.0",
       "asset": "snmp_exporter-{vnum}.linux-amd64.tar.gz",
       "extract": "snmp_exporter-{vnum}.linux-amd64/snmp_exporter",
       "port": 9116,
@@ -62,7 +62,7 @@
     },
     "ipmi_exporter": {
       "repo": "prometheus-community/ipmi_exporter",
-      "version": "v1.10.1",
+      "version": "v1.11.1",
       "asset": "ipmi_exporter-{vnum}.linux-amd64.tar.gz",
       "extract": "ipmi_exporter-{vnum}.linux-amd64/ipmi_exporter",
       "port": 9290,
