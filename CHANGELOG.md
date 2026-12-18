@@ -14,14 +14,14 @@ release's notes.
 - **Releases are approved per TrueNAS train, and nothing unapproved is
   installed.** The new one-liner is `curl -fsSL .../main/get.sh | sudo bash -s
   -- --enable=...` (uninstall: `... | sudo bash -s -- --uninstall`). It derives
-  the train from the TrueNAS version (the major from 26 on, so every 26.x
-  including betas is `26`; major.minor before that, e.g. `25.10`), picks the
+  the train from the TrueNAS version (the major from 26 on, so every 27.x
+  including RCs is `27`; major.minor before that, e.g. `25.10`), picks the
   newest release approved for that train, and runs that release's `install.sh`
   (or `uninstall.sh`) with `--release=<tag>`, so the image comes from the same
   release. Approved means the release notes carry
   `<!-- verified-train: <train> -->`, or it is a full release with no such
   marker (every release from before this change, so `v2026.07.15-r5` stays the
-  release on both 25.10 and 26 until a newer one is approved). With nothing
+  release on both 25.10 and 27 until a newer one is approved). With nothing
   approved for the train it stops and links the open hardware tests. For a
   release whose `install.sh` predates `--release`, `get.sh` downloads the
   image, checks its sha256 and passes the local file. The old
@@ -39,7 +39,9 @@ release's notes.
   adds the marker); the first approval also turns the pre-release into a full
   release and appends the changelog. GitHub's "Latest" now follows the newest
   release approved for a stable train and is cosmetic. Issues from before this
-  change (no train marker) promote exactly as before.
+  change (no train marker) promote exactly as before. Superseded: TrueNAS 27
+  replaced the 26 beta train (#19) and is now a stable train (#44), and
+  Latest is the newest release signed off on any train (#27).
 - **`build.yml` no longer has the `mark_latest` input.** A full release
   without markers is approved for every train, so publishing one straight to
   Latest would reach every box untested. Every release now starts as a
@@ -47,6 +49,15 @@ release's notes.
 - The lint workflow runs `tests/` (release selection, `get.sh` and the
   scripts' release resolution, `promote.yml` and the hardware-test issues)
   and validates the `trains` list.
+- **TrueNAS 27 replaces the 26 beta train** (#19). TrueNAS 26 was renamed 27
+  at its first RC, so a box on the RC derives train `27`. New releases open
+  their preview hardware test for train 27 instead of 26.
+- **GitHub's "Latest" is the newest release signed off on any train**, by
+  run number (#27). Before, it only followed releases approved for a stable
+  train, so a newer release signed off on the 27 RC stayed below an older
+  Latest. Nothing selects by Latest.
+- **TrueNAS 27 is a stable train** (#44), now that 27.0 has shipped. Its
+  hardware test uses the `hardware-test` label.
 
 ### Added
 - Initial scaffold of the `prometheus-exporters` sysext.
@@ -71,3 +82,8 @@ release's notes.
   `install.sh --check`, the unmerge step and the build's unresolved-library
   checks piped into `grep -q`, so a match could be reported as a failure.
   They now match in `awk` or give `grep` a here-string.
+- **The daily check reads `main`'s tip** (#21), so a run queued behind
+  another one sees that run's version bump instead of bumping and building
+  the same versions again. It also retries the build dispatch on a GitHub
+  server error (#25): the bump is already pushed, so no later run would
+  dispatch it again.
