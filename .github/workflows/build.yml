@@ -233,7 +233,7 @@ jobs:
           IPMIMON="${SMOKE}/x/usr/sbin/ipmimonitoring"
           if [ -x "$IPMIMON" ]; then
             echo "  ok: FreeIPMI ipmimonitoring bundled"
-            if ldd "$IPMIMON" 2>/dev/null | grep -q 'not found'; then
+            if grep -q 'not found' <<< "$(ldd "$IPMIMON" 2>/dev/null)"; then
               echo "::error title=smoke::ipmimonitoring has unresolved libraries:" >&2
               ldd "$IPMIMON" | grep 'not found' >&2; fail=1
             else
