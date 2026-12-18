@@ -65,3 +65,9 @@ release's notes.
   FreeIPMI in a Debian container), `check-releases.yml` (daily upstream bump +
   hardware-test gate), and `lint.yml` (shellcheck, actionlint, schema).
 - Docs: install, exporters, build, architecture, troubleshooting.
+
+### Fixed
+- **`grep -q` no longer reads from a pipe under `pipefail`.**
+  `install.sh --check`, the unmerge step and the build's unresolved-library
+  checks piped into `grep -q`, so a match could be reported as a failure.
+  They now match in `awk` or give `grep` a here-string.
