@@ -41,13 +41,15 @@ The PREINIT script re-merges the sysext and restarts enabled exporters.
    "PREINIT completed this boot".
 2. `journalctl -b -t prometheus-exporters-preinit` for the boot log.
 3. Confirm the persistent dir exists: `ls /mnt/*/.config/prometheus-exporters/`.
-4. Re-run `install.sh` if the registration is missing.
+4. If the registration is missing, re-run the `get.sh` one-liner above
+   without `--check`.
 
 ## Nothing comes back after a TrueNAS update
 
 Expected mid-update (`/usr` is reset); the PREINIT script restores everything on
 the next boot. The image, `enabled` list, and configs live on the data pool and
-are untouched by updates. Re-run `install.sh` if needed.
+are untouched by updates. If needed, re-run the `get.sh` one-liner without
+`--check`; it keeps the current `enabled` list.
 
 ## A config change isn't taking effect
 
