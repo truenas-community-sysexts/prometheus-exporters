@@ -11,7 +11,7 @@ curl -fsSL https://raw.githubusercontent.com/truenas-community-sysexts/prometheu
 
 `get.sh` (and `install.sh`, `uninstall.sh` or `restore.sh` run without
 `--release`) only uses a release that a hardware test approved for this box's
-TrueNAS train: the train is the major version from 26 on (every 26.x, betas
+TrueNAS train: the train is the major version from 26 on (every 27.x, RCs
 included) and major.minor before that (25.10). No release is approved for this
 train yet, so it stopped rather than install something untested. The message
 lists the newest releases still waiting and links the open hardware-test
