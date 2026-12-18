@@ -42,7 +42,7 @@ re-applies/upgrades (to the newest release approved for your train).
 ## Which release is installed
 
 Each release is approved **per TrueNAS train**. The train is the major version
-from 26 on (every 26.x release, betas included, is train `26`) and
+from 26 on (every 27.x release, RCs included, is train `27`) and
 major.minor before that (`25.10`). A release starts as a pre-release with one
 hardware-test issue per supported train; closing a train's issue as completed
 approves it for that train's boxes only.

@@ -61,7 +61,7 @@ a hardware test approves it for its own train only:
   "freeipmi": { "package": "freeipmi-tools" },
   "trains": [                                 // one hardware-test issue each per release
     { "key": "25.10", "name": "TrueNAS 25.10", "channel": "stable" },
-    { "key": "27", "name": "TrueNAS 27 RC", "channel": "preview" }
+    { "key": "27", "name": "TrueNAS 27", "channel": "stable" }
   ],
   "exporters": {
     "node_exporter": {
@@ -92,8 +92,8 @@ the binary. `config` (optional) seeds an example config from inside the tarball.
 before, e.g. `25.10`) and the value `promote.yml` writes into the
 `verified-train` marker; `name` goes into the issue title; `channel` is
 `stable` or `preview` and picks the issue label. TrueNAS 26 was renamed 27 at
-its first RC, so the preview train is `27`. When TrueNAS 27.0 goes GA, `27`
-becomes a stable train.
+its first RC, and 27.0 has shipped, so `27` is a stable train. When the next
+major's first beta ships, add it as a `preview` train.
 
 The shape is enforced by `.github/scripts/validate-tracked-versions.sh`, and
 `tests/` (run by the lint workflow) checks each key is one `get.sh` can derive.
